@@ -259,7 +259,7 @@ def request_backend_analysis(uploaded: Any, *, enrich_hops: bool) -> dict[str, A
         f"{API_BASE_URL}/api/v1/analyze",
         params={"enrich_hops": str(enrich_hops).lower()},
         files={"file": (uploaded.name, uploaded.getvalue(), "message/rfc822")},
-        timeout=30,
+        timeout=120,
     )
     response.raise_for_status()
     return response.json()
@@ -267,7 +267,7 @@ def request_backend_analysis(uploaded: Any, *, enrich_hops: bool) -> dict[str, A
 
 def request_forensic_report(analysis: dict[str, Any]) -> bytes:
     """Request the PDF report for an already-computed backend analysis."""
-    response = requests.post(f"{API_BASE_URL}/api/v1/report", json=analysis, timeout=30)
+    response = requests.post(f"{API_BASE_URL}/api/v1/report", json=analysis, timeout=120)
     response.raise_for_status()
     return response.content
 

@@ -12,4 +12,4 @@ COPY frontend/app.py /app/app.py
 COPY frontend/components /app/components
 
 EXPOSE 8501
-CMD ["sh", "-c", "export AEGISMAIL_API_URL=\"http://${AEGISMAIL_API_URL}:8000\"; exec streamlit run app.py --server.address 0.0.0.0 --server.port ${PORT:-8501} --browser.gatherUsageStats false"]
+CMD ["sh", "-c", "exec streamlit run app.py --server.address 0.0.0.0 --server.port ${PORT:-8501} --browser.gatherUsageStats false"]

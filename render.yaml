@@ -18,7 +18,4 @@ services:
     dockerContext: .
     envVars:
       - key: AEGISMAIL_API_URL
-        fromService:
-          type: web
-          name: aegismail-api
-          property: host
+        value: https://aegismail-api.onrender.com
