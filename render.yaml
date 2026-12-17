@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: aegismail-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 8000
+
+  - type: web
+    name: aegismail-dashboard
+    runtime: docker
+    dockerfilePath: ./frontend/Dockerfile
+    dockerContext: .
+    envVars:
+      - key: AEGISMAIL_API_URL
+        fromService:
+          type: web
+          name: aegismail-api
+          property: host
