@@ -2,6 +2,7 @@ services:
   - type: web
     name: aegismail-api
     runtime: docker
+    plan: free
     dockerfilePath: ./backend/Dockerfile
     dockerContext: .
     healthCheckPath: /health
@@ -12,6 +13,7 @@ services:
   - type: web
     name: aegismail-dashboard
     runtime: docker
+    plan: free
     dockerfilePath: ./frontend/Dockerfile
     dockerContext: .
     envVars:
